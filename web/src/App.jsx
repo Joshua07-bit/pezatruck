@@ -27,7 +27,7 @@ function Header() {
   const navigate = useNavigate();
   return (
     <header className="top">
-      <Link to="/" className="wordmark">PEZATRUCK</Link>
+      <Link to="/" className="logo"><img src="/logo.webp" alt="PEZATRUCK home" width="800" height="434" /></Link>
       <nav aria-label="Main">
         {(!user || user.role === 'customer') && <NavLink to="/book">Book a truck</NavLink>}
         {user?.role === 'customer' && <NavLink to="/bookings">My bookings</NavLink>}
@@ -64,7 +64,7 @@ export default function App() {
   });
 
   if (!reference || user === undefined) {
-    return <p className="loading" role="status">{error ? 'Waiting for the PEZATRUCK server to start…' : 'Loading…'}</p>;
+    return <div className="loading" role="status"><img src="/logo.webp" alt="PEZATRUCK" width="800" height="434" />{error ? 'Waiting for the PEZATRUCK server to start…' : 'Loading…'}</div>;
   }
   return (
     <AppContext.Provider value={{ user, signIn, signOut, refreshUser, reference }}>

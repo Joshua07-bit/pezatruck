@@ -4,7 +4,7 @@ import L from 'leaflet';
 const pin = (cls, label) => L.divIcon({ className: '', html: `<span class="pin ${cls}">${label}</span>`, iconSize: [0, 0] });
 const truckIcon = L.divIcon({
   className: '',
-  html: '<span class="truck-pin"><svg viewBox="0 0 40 26" width="34" height="22"><path d="M1 3h22v16H1zM25 8h7l6 6v5H25z" fill="#16211d"/><circle cx="9" cy="20" r="4" fill="#16211d" stroke="#ffc21a" stroke-width="1.5"/><circle cx="31" cy="20" r="4" fill="#16211d" stroke="#ffc21a" stroke-width="1.5"/></svg></span>',
+  html: '<span class="truck-pin"><svg viewBox="0 0 40 26" width="34" height="22"><path d="M1 3h22v16H1zM25 8h7l6 6v5H25z" fill="#011a46"/><circle cx="9" cy="20" r="4" fill="#011a46" stroke="#fd7802" stroke-width="1.5"/><circle cx="31" cy="20" r="4" fill="#011a46" stroke="#fd7802" stroke-width="1.5"/></svg></span>',
   iconSize: [46, 34], iconAnchor: [23, 17],
 });
 
@@ -37,7 +37,7 @@ export default function RouteMap({ points, truck, onMove, label = 'Map of the ro
     const draggable = Boolean(move.current);
     const group = L.featureGroup([
       L.polyline(route, { color: '#fff', weight: 9 }),
-      L.polyline(route, { color: '#00573d', weight: 5 }),
+      L.polyline(route, { color: '#014399', weight: 5 }),
     ]).addTo(m);
     for (const [which, at, text] of [['pickup', route[0], 'Pickup'], ['dropoff', route.at(-1), 'Delivery']]) {
       L.marker(at, { icon: pin(which, text), draggable, keyboard: draggable, alt: text })
