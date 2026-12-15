@@ -1,0 +1,23 @@
+{
+  "name": "pezatruck",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c green,yellow \"npm run dev -w server\" \"npm run dev -w web\"",
+    "build": "npm run build -w web",
+    "start": "npm start -w server",
+    "test": "npm test -w server",
+    "reset-db": "npm run reset-db -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
